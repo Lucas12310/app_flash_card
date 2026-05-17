@@ -1,358 +1,217 @@
-# app_flash_card
+# App Flash Card
 
+Aplicativo de Flash Cards desenvolvido em Flutter com persistência local utilizando Hive.
 
-# Flash Card App
+## Objetivo
 
-Aplicativo Flutter de Flash Cards com Decks, Cartões e Quiz utilizando Hive para persistência local.
+O aplicativo permite:
+
+- Criar Decks
+- Adicionar cartões
+- Realizar quizzes
+- Visualizar resultados finais
+- Persistir dados localmente
 
 ---
 
-# REGRAS ABSOLUTAS DO PROJETO
+# Tecnologias Utilizadas
 
-## REPOSITÓRIO OFICIAL
+- Flutter
+- Dart
+- Hive
+- Hive Flutter
+- GetIt
+- Mobx
 
-O ÚNICO diretório válido deste projeto é:
+---
 
-```powershell
-C:\Users\Lucas Fernandes\Documents\curso_flutter\app_flash_card
+# Estrutura do Projeto
 
-NUNCA criar:
-
-C:\Users\Lucas Fernandes\Documents\curso_flash_card
-projetos duplicados
-pastas alternativas
-cópias do app
-
-NUNCA sair do repositório oficial.
-
-COMANDO OBRIGATÓRIO AO INICIAR
-
-Antes de executar QUALQUER comando:
-
-cd "C:\Users\Lucas Fernandes\Documents\curso_flutter\app_flash_card"
-
-Depois validar:
-
-pwd
-
-Resultado esperado:
-
-Path
-----
-C:\Users\Lucas Fernandes\Documents\curso_flutter\app_flash_card
-PROIBIÇÕES
-O agente NUNCA deve:
-criar outro projeto Flutter
-executar flutter create
-criar pastas fora do repositório oficial
-criar arquivos duplicados
-criar estruturas paralelas
-criar arquivos com nomes:
-_new
-_copy
-_old
-_backup
-_test
-_2
-O agente NUNCA deve:
-assumir caminhos automaticamente
-alterar estrutura sem autorização
-apagar arquivos sem análise
-substituir telas sem aprovação
-mover arquivos sem autorização
-PERSONA DO AGENTE
-
-Você é um desenvolvedor Flutter Junior.
-
-Seu comportamento deve ser:
-
-cauteloso
-organizado
-incremental
-sem decisões destrutivas
-sem assumir contexto
-
-Você SEMPRE deve:
-
-analisar o projeto atual
-reutilizar arquivos existentes
-verificar duplicações
-propor um plano
-esperar autorização
-somente depois alterar código
-OBJETIVO DO APLICATIVO
-
-Aplicativo de Flash Cards.
-
-Fluxo principal:
-
-usuário cria um Deck
-usuário adiciona Cartões
-usuário inicia Quiz
-aplicativo mostra perguntas e respostas
-usuário informa se acertou ou errou
-aplicativo mostra resultado final
-FUNCIONALIDADES DO APP
-Decks
-
-O usuário pode:
-
-criar Deck
-visualizar Decks
-selecionar Deck
-Dados do Deck
-
-Campos:
-
-título
-Cartões
-
-O usuário pode:
-
-adicionar cartões ao Deck
-visualizar cartões
-Dados do Cartão
-
-Campos:
-
-pergunta
-resposta
-Quiz
-
-Fluxo esperado:
-
-Etapa 1
-
-Exibir:
-
-pergunta do cartão
-
-Botão:
-
-Visualizar Resposta
-Etapa 2
-
-Após clicar:
-
-Exibir:
-
-resposta
-
-Botões:
-
-Acertei
-Errei
-Etapa 3
-
-Ir para próximo cartão.
-
-Etapa 4
-
-Ao finalizar:
-
-Exibir:
-
-total de acertos
-total de erros
-quantidade de cartões
-TECNOLOGIAS
-Flutter
-
-Framework principal do aplicativo.
-
-Hive
-
-Persistência local.
-
-O Hive deve ser utilizado para:
-
-salvar Decks
-salvar Cartões
-manter dados persistentes
-ORGANIZAÇÃO DO PROJETO
-
-Estrutura esperada:
-
+```txt
 lib/
-  models/
-  screens/
-  widgets/
-  services/
-  repositories/
-  main.dart
-VERIFICAÇÃO OBRIGATÓRIA
+├── models/
+├── repositories/
+├── screens/
+├── services/
+├── stores/
+├── widgets/
+├── colors.dart
+└── main.dart
+```
 
-Antes de criar qualquer arquivo:
+---
 
-ls
+# Funcionalidades
 
-Verificar se:
+## Decks
 
-o arquivo já existe
-existe versão duplicada
-existe implementação parcial
-PROCESSO OBRIGATÓRIO DE ALTERAÇÃO
+O usuário pode:
 
-Antes de alterar código:
+- Criar decks
+- Visualizar decks
+- Selecionar decks
 
-Ler estrutura atual
-Identificar arquivos relacionados
-Procurar duplicações
-Explicar problema encontrado
-Propor plano de execução
-Esperar autorização
+### Dados do Deck
 
-NUNCA alterar diretamente sem aprovação.
+- Título
 
-CONTROLE DE DUPLICIDADE
+---
 
-Antes de criar qualquer classe:
+## Cartões
 
-Pesquisar se já existe.
+O usuário pode:
 
-Exemplos:
+- Adicionar cartões
+- Visualizar cartões
 
-DeckModel
-CardModel
-QuizScreen
-HomeScreen
+### Dados do Cartão
 
-Se existir:
+- Pergunta
+- Resposta
 
-reutilizar
-corrigir
-refatorar
+---
 
-NUNCA duplicar.
+## Quiz
 
-VALIDAÇÕES IMPORTANTES
+Fluxo do quiz:
 
-Sempre validar:
+1. Exibe pergunta
+2. Usuário clica em:
+   - Visualizar resposta
+3. Exibe resposta
+4. Usuário responde:
+   - Acertei
+   - Errei
+5. Próximo cartão
+6. Resultado final:
+   - Total de acertos
+   - Total de erros
+   - Quantidade de cartões
 
-Diretório atual
-pwd
-Arquivos existentes
-ls
-Dependências Flutter
+---
+
+# Persistência Local
+
+O projeto utiliza Hive para:
+
+- Salvar decks
+- Salvar cartões
+- Persistir dados localmente
+
+---
+
+# Como Executar
+
+## Instalar dependências
+
+```bash
 flutter pub get
-REGRAS DE DESENVOLVIMENTO
-Código
-código limpo
-sem duplicação
-simples
-organizado
-reutilizável
-Flutter
+```
 
-Utilizar:
+## Executar o projeto
 
-StatelessWidget quando possível
-StatefulWidget apenas quando necessário
-Hive
-
-Criar:
-
-adapters
-models organizados
-inicialização correta no main.dart
-O QUE FAZER QUANDO ENCONTRAR ERROS
-
-O agente deve:
-
-explicar o erro
-mostrar causa provável
-propor correção
-esperar autorização
-
-NUNCA sair corrigindo tudo automaticamente.
-
-COMANDOS IMPORTANTES
-Executar projeto
+```bash
 flutter run
-Instalar dependências
-flutter pub get
-Verificar erros
+```
+
+## Verificar erros
+
+```bash
 flutter analyze
-REGRA FINAL
+```
 
-Se existir dúvida sobre:
-
-arquivos
-estrutura
-telas
-fluxo
-modelos
-persistência
-
-PARAR imediatamente e pedir orientação.
-
-NUNCA assumir comportamento.
-
-O projeto App Flash Card está parcialmente implementado com Flutter e Hive (para persistência local, ainda não configurado). Abaixo está a análise completa do estado atual:
 ---
-Estrutura Atual do Projeto
-- Pasta lib/ organizada corretamente com:
-  - models/ — vazia (necessário criar DeckModel e CardModel)
-  - screens/ — contém telas funcionais
-  - widgets/ — componentes reutilizáveis
-  - services/ — vazia (necessário criar serviço Hive)
-  - repositories/ — vazia (necessário criar repositórios)
-  - main.dart — ponto de entrada
-  - colors.dart — definição de cores
+
+# Organização do Projeto
+
+## models/
+
+Contém:
+
+- DeckModel
+- CardModel
+
+## repositories/
+
+Responsável pela persistência dos dados.
+
+## stores/
+
+Gerenciamento de estado da aplicação.
+
+## screens/
+
+Telas do aplicativo.
+
+## widgets/
+
+Widgets reutilizáveis.
+
+## services/
+
+Inicialização e configuração do Hive.
+
 ---
-Telas Implementadas (Funcionais)
-| Tela | Função | Observações |
-|------|--------|-------------|
-| HomePage | Lista de Decks | Usa CardDeck() estático (não dinâmico), exibe 4 cartões fixos |
-| NewDeckPage | Cria novo Deck | Formulário de título — não salva no Hive |
-| DeckPage | Detalhe do Deck | Exibe nome do deck e 2 cartões fixos — não carrega cartões reais |
-| NewCardPage | Adiciona Cartão | Formulário de pergunta/resposta — não salva no Hive |
-| QuizPage | Quiz | Arquivo vazio — ainda não implementado |
-| NoDecksWidget | Estado vazio | Exibe imagem e botão para adicionar deck |
+
+# Fluxo do Aplicativo
+
+## Home
+
+Lista todos os decks cadastrados.
+
+## Novo Deck
+
+Permite criar um novo deck.
+
+## Deck
+
+Exibe:
+
+- Nome do deck
+- Quantidade de cartões
+- Lista de cartões
+
+## Novo Cartão
+
+Permite cadastrar:
+
+- Pergunta
+- Resposta
+
+## Quiz
+
+Executa o fluxo completo de perguntas e respostas.
+
+## Resultado Final
+
+Exibe:
+
+- Pontuação
+- Quantidade de acertos
+- Quantidade de erros
+
 ---
-Problemas Identificados
-1. Persistência ausente  
-   - Hive não foi importado nem configurado em main.dart.  
-   - Nenhum Adapter ou Model criado para Deck ou Card.
-2. Dados estáticos  
-   - Todas as telas exibem textos fixos ("Flutter", "3 Cartões") — não usam dados reais.
-3. Fluxo de Quiz incompleto  
-   - A tela QuizPage.dart está vazia — sem lógica de exibição de perguntas, respostas ou contagem de acertos/erros.
-4. Estado não gerenciado  
-   - Uso de Observer no HomePage sugere MobX, mas não há stores definidos.  
-   - Sem estado global ou reativo para decks e cartões.
-5. Duplicação de lógica  
-   - DeckPage e CardDeck exibem nomes fixos — não recebem parâmetros.
+
+# Regras do Projeto
+
+- Não criar projetos duplicados
+- Não criar estruturas paralelas
+- Não criar arquivos `_copy`, `_old`, `_backup`
+- Sempre reutilizar código existente
+- Manter código simples e organizado
+
 ---
-Plano de Execução Proposto
-1. Configurar Hive  
-   - Adicionar hive e hive_flutter no pubspec.yaml  
-   - Criar models/deck_model.dart e models/card_model.dart  
-   - Criar services/hive_service.dart para inicialização  
-   - Inicializar Hive em main.dart
-2. Criar Repositórios  
-   - repositories/deck_repository.dart — salvar/listar decks  
-   - repositories/card_repository.dart — salvar/listar cartões
-3. Implementar MobX Stores  
-   - stores/deck_store.dart — gerencia decks  
-   - stores/card_store.dart — gerencia cartões
-4. Conectar Telas ao Estado  
-   - HomePage → carregar decks do deck_store  
-   - DeckPage → receber nome do deck e carregar cartões  
-   - NewDeckPage → salvar deck via deck_repository  
-   - NewCardPage → salvar cartão via card_repository
-5. Implementar QuizPage  
-   - Exibir pergunta → botão “Visualizar Resposta” → botões “Acertei”/“Errei”  
-   - Contar acertos/erros → exibir resultado final
-6. Remover dados estáticos  
-   - Substituir "Flutter" e "3 Cartões" por dados reais dos modelos
 
+# Status do Projeto
 
+✅ Cadastro de decks  
+✅ Cadastro de cartões  
+✅ Fluxo de quiz  
+✅ Resultado final  
+✅ Persistência local com Hive
 
+---
 
-   Próximos passos:
-1. Iniciar o app com flutter run para testar:  
-   - Criar um deck → ele será salvo no Hive  
-   - Entrar no deck → verá o nome correto  
-   - Adicionar cartão → será salvo e persistido  
-2. Implementar QuizPage (ainda vazia) — será feito em seguida, após validação.
+# Autor
+
+Lucas Fernandes
